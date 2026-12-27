@@ -1,0 +1,50 @@
+[
+  {
+    "clip": "124_07",
+    "title": "Baseball Swing",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/124/124_07.bvh",
+    "sha256": "fe848034a77cac57ff49a77e9a57d2af3d714f549ced078b128e458910666ba4"
+  },
+  {
+    "clip": "62_07",
+    "title": "hammering a nail",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/062/62_07.bvh",
+    "sha256": "92ede457be02699056e08e3d169e16e5cb10df273ed9c32d2de37e4588a358ab"
+  },
+  {
+    "clip": "79_01",
+    "title": "chopping wood",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/079/79_01.bvh",
+    "sha256": "397e7883dccc8037eec1183b93b91cc0527ab28060b840c0d4996632b237721f"
+  },
+  {
+    "clip": "02_05",
+    "title": "punch/strike",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/002/02_05.bvh",
+    "sha256": "19e935a336e06981c1680b79c7db7cd9b2c95ff404696f6742181b9e4da39057"
+  },
+  {
+    "clip": "02_08",
+    "title": "swordplay",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/002/02_08.bvh",
+    "sha256": "6b0e2dfc0d3f5085851952673c295057e3586961ec91a78f8ea52ec7b2ba85da"
+  },
+  {
+    "clip": "02_09",
+    "title": "swordplay",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/002/02_09.bvh",
+    "sha256": "a3a4b23537931c50b6a0f4fb7f15382fe15d4cf5e4520a8dc2e6020e9eb5d009"
+  },
+  {
+    "clip": "79_88",
+    "title": "swatting at a fly",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/079/79_88.bvh",
+    "sha256": "e4704069f95153502a7f173261fefcc342997f01d6b665d64c0aad7ab32c6164"
+  },
+  {
+    "clip": "76_05",
+    "title": "swatting at pesky bug",
+    "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/data/076/76_05.bvh",
+    "sha256": "a2e47b6b296d3f2004e20cfa898f806fba989684547de5072432f7199a4f2039"
+  }
+]

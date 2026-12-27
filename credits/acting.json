@@ -1,0 +1,90 @@
+{
+ "rev": "09a07f54f3bbb58797325f009282d0b2048a2871",
+ "files": {
+  "09_03": {
+   "file": "data/009/09_03.bvh",
+   "sha256": "275d24814053eb17d6c46e00f396c4138d98c62fe5d68940447fb4ec29c4c042",
+   "frames": 129,
+   "label": "run"
+  },
+  "104_13": {
+   "file": "data/104/104_13.bvh",
+   "sha256": "05b4bd8bbe394c1e5a04bce761e7069dc2066d1eb5ac0a472d3415df42321b37",
+   "frames": 551,
+   "label": "StumbleWalk"
+  },
+  "111_03": {
+   "file": "data/111/111_03.bvh",
+   "sha256": "9f084cc4cf1203ba6a1c0a24e86205af3400a169ff6bad161ed343570a783482",
+   "frames": 1525,
+   "label": "Crawling"
+  },
+  "127_06": {
+   "file": "data/127/127_06.bvh",
+   "sha256": "593b94f246912ad5fd488bd6a9753c04844f4010c3ac83152e2925fc10214c80",
+   "frames": 174,
+   "label": "Run"
+  },
+  "133_01": {
+   "file": "data/133/133_01.bvh",
+   "sha256": "e5274f03ebb0871aaa6f17ac67850e85bbc3ad565b6e8fb40f78739826b1b320",
+   "frames": 1376,
+   "label": "Walk Crawl"
+  },
+  "16_08": {
+   "file": "data/016/16_08.bvh",
+   "sha256": "63cf40ddd89cbe348d8a155d40ed4c1a8b77947a6e57b12bc07dcf556a3b2ed0",
+   "frames": 240,
+   "label": "run/jog, sudden stop"
+  },
+  "16_36": {
+   "file": "data/016/16_36.bvh",
+   "sha256": "bc99c89352df21f9fed601b4529f430e364c174b6e87527144b6143e04005caf",
+   "frames": 190,
+   "label": "run/jog"
+  },
+  "23_03": {
+   "file": "data/023/23_03.bvh",
+   "sha256": "eaa0a560e6023beaf33de4c629d198ceb93f3faf02e65f7d4a2c34e7a3cc6dec",
+   "frames": 813,
+   "label": "A sits, holds face in hands; B kneels, comforts A (2 subjects - subject B)"
+  },
+  "76_03": {
+   "file": "data/076/76_03.bvh",
+   "sha256": "ee3c4f559ad2fde91b40b77b076d149c2269e33da4acd6c87bfa03d596f1104a",
+   "frames": 1083,
+   "label": "avoid attacker"
+  },
+  "77_09": {
+   "file": "data/077/77_09.bvh",
+   "sha256": "6e71a29196ca8de2260287b6e5c815bcc8800235afa85ee2fed42e7ed8fdfca3",
+   "frames": 989,
+   "label": "duck to avoid flying object"
+  },
+  "77_19": {
+   "file": "data/077/77_19.bvh",
+   "sha256": "a207c66613bbd1651ed23c0a6d21788d0a43a1f716f53da94016d7d2a3826470",
+   "frames": 1001,
+   "label": "limping, hurt right leg"
+  },
+  "79_73": {
+   "file": "data/079/79_73.bvh",
+   "sha256": "78f51b188603e2eb33212929fa67c43d68b99209b4d70515aeaa7dcde56f9230",
+   "frames": 888,
+   "label": "scared"
+  },
+  "91_26": {
+   "file": "data/091/91_26.bvh",
+   "sha256": "a8ac60199613efda208b394b5cd032c5df50101a9a82c98907edb94babb2780a",
+   "frames": 2083,
+   "label": "HurtStomachWalk"
+  },
+  "76_11": {
+   "file": "data/076/76_11.bvh",
+   "sha256": "136fbddeaa956c7b826b663ddaecf0b3ddd62312d5a31c1d4b3317b04514b0d0",
+   "frames": 514,
+   "label": "quick large steps backwards"
+  }
+ },
+ "url": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/09a07f54f3bbb58797325f009282d0b2048a2871/"
+}

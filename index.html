@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>忍无可忍 · 明天再说</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/chapter.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#171820;color:#fff8e9;font:14px system-ui;overflow:hidden;user-select:none}
+canvas{display:block;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}#cover{position:fixed;inset:0;display:grid;place-items:center;background:#191719;z-index:2;letter-spacing:.16em}
+aside{position:fixed;bottom:0;left:0;width:100%;display:flex;align-items:end;gap:24px;padding:7vh 5vw 5vh;background:linear-gradient(transparent,rgba(14,11,14,.75));transition:opacity .35s;pointer-events:none;text-shadow:0 2px 14px #201003}
+small{font:600 11px/1.8 system-ui;letter-spacing:.28em;color:#ffd19b}
+h1{font-size:clamp(24px,2.3vw,40px);font-weight:600;margin:3px 0 0;letter-spacing:.12em}p{margin:0 0 5px auto;line-height:1.9;text-align:right;font-size:13px;letter-spacing:.08em}
+#line{position:fixed;bottom:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;padding:10px 20px;letter-spacing:.07em;background:linear-gradient(90deg,transparent,#191416d9 11% 89%,transparent);font-size:clamp(14px,1.35vw,24px);text-shadow:0 1px 4px #171212;pointer-events:none}
+#line b{font-weight:600;color:#ffc68d;padding-right:1em}
+.hide{opacity:0}
+</style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body><div id="cover">正在进入设计事务所 · 17:57</div><aside id="landing">
+ <div class="chapter-title"><small>忍无可忍　 /　 第一章</small><h1>明天再说<span>。</span></h1></div>
+ <nav aria-label="选择玩法">
+  <button type="button" data-play="work"><kbd>Enter</kbd><b>开始剧情</b><span>17:57　最后三分钟</span></button>
+  <button type="button" data-play="hunt"><kbd>X</kbd><b>躲猫猫</b><span>找到 18 名同事</span></button>
+  <button type="button" data-play="free"><kbd>G</kbd><b>自由解压</b><span>9 件武器　不限时</span></button>
+  <button type="button" data-play="rush"><kbd>Q</kbd><b>到点打卡</b><span>60 秒　限时挑战</span></button>
+ </nav>
+ <div class="guide"><span>WASD 移动　 Shift 奔跑　 空格 跳跃　 C 蹲下</span><span>T 看表　 E 拿票　 F 握尺</span><span>H 界面　 M 声音　 R 重玩　 Esc 释放鼠标</span></div>
+</aside>
+<div id="story">
+ <div id="burn"></div>
+ <section id="scorecard" hidden>
+  <div class="shift-line"><strong id="remains">01:00</strong><div><b>到点打卡</b><span id="points"></span></div></div>
+  <div class="expiry"><i></i></div>
+  <ol id="orders">
+   <li><span>投掷命中同事或击碎隔断</span><b></b></li>
+   <li><span>砸坏显示器</span><b></b></li>
+   <li><span>打破玻璃隔断</span><b></b></li>
+  </ol>
+  <footer>每项完成奖励 500 分</footer>
+ </section>
+ <section id="paystub" hidden>
+  <article>
+   <header><b>下班打卡单</b><span>明天再说　 /　 60 s</span></header>
+   <div class="page">
+    <div id="seal"></div>
+    <div class="score-label">本次解压值</div>
+    <strong id="grade"></strong>
+    <p id="compare"></p>
+    <div id="receipt"></div>
+   </div>
+   <div class="rip"></div>
+   <div class="tail"><div class="barcode"></div><b>18:00</b></div>
+  </article>
+  <div class="again"><kbd>Q</kbd> 再来一次　　<kbd>R</kbd> 返回工位</div>
+ </section>
+ <section id="mission" hidden>
+  <div class="eyebrow">01　 /　 明天再说</div>
+  <div class="row"><span id="time"></span><span id="objective"></span></div>
+  <div id="meter"><div class="bar"><div id="gauge"></div></div>
+   <div class="row"><span id="label"></span><span id="value"></span></div></div>
+ </section>
+ <section id="notice" hidden role="status">
+  <div class="row"><span id="sender"></span><span id="stamp"></span></div>
+  <div id="body"></div>
+ </section>
+ <div id="line" hidden role="status"><b id="speaker"></b><span id="words"></span></div>
+ <div id="choice" hidden><kbd id="choiceKey"></kbd><b id="choiceText"></b></div>
+ <div id="toast" hidden></div><div id="aim" hidden></div>
+ <div id="handling" hidden><span></span><b></b></div>
+ <div id="chain" hidden><em></em><div><b></b><span></span></div><i></i></div>
+ <section id="ending" hidden>
+  <div class="eyebrow">第一章　 /　 18:00</div>
+  <h2>明天再说<span>。</span></h2>
+  <div id="result"></div><div class="stub">19:30　　六号厅　 /　 第七排　　<span>♥　电影还赶得上。</span></div>
+  <div class="replay">按 R 重新开始</div>
+ </section>
+</div>
+<script>window.addEventListener('error',e=>{const el=document.querySelector('#cover');if(el)el.textContent=e.message||'资源加载失败，请使用启动脚本打开游戏'})</script>
+<script type="module" src="src/main.js"></script></body></html>
