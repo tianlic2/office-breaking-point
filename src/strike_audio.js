@@ -202,6 +202,14 @@ export function strikeBank(ctx,master){
     one('rustle',.141,rate,pan,.035)
     break
    }
+   case 'anatomy':{
+    const z=d.zone,g=d.heavy?.215:.143
+    if(z==='foot'||z==='shin'||z==='knee')one('kneeDown',g,rate*(z==='foot'?1.25:1.04),pan,.027,false,3700)
+    else if(z==='abdomen'||z==='pelvis'||z==='chest')one('weight',g,rate*.87,pan,.022,false,2150)
+    else if(z)one('suitSnap',g*.8,rate*(z==='head'?1.27:1.11),pan,.014,false,6100)
+    if(d.grounded)one('rustle',g,rate*.79,pan,.051,false,3100)
+    break
+   }
    case 'hit':case 'finish':{
     const finish=event==='finish',heavy=d.heavy,steel=d.weapon===2
     duck(heavy||finish)

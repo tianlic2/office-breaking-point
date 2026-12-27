@@ -1,6 +1,7 @@
 // The floor is quiet until there is an incident. Observers get a snapshot of
 // what they saw / heard, never a reference to the moving player's position.
 import * as T from 'three'
+import {advanceInjury} from './injury.js'
 import {beginReaction,react,pulseSound} from './tool_reaction.js'
 import {movable} from './build.js'
 import {nearby} from './collision_field.js'
@@ -317,7 +318,7 @@ export function officePanic(scene,team,chief,camera,d,fx){
   const bend=next?clamp(angle(bearing(wp,next)-travel),-1.24,1.24):0
   const preview=1-smoothstep(dist,.06,.26+f.speed*.32)
   f.routeLook=clamp(.66*turn+.57*bend*preview,-.84,.84)
-  const pace=f.pace*(f.injured?.79:1)
+  const pace=f.pace*(a.rig.injury?.pace??1)
   const speed=Math.min(pace,.36+remaining*3.8)*Math.max(.015,Math.cos(turn*.91))
   f.speed=blend(f.speed,speed,10,dt)
   const amount=step(a,travel,Math.min(dist,dt*f.speed))
@@ -406,6 +407,7 @@ export function officePanic(scene,team,chief,camera,d,fx){
  function update(a,dt,t,range){
   const {p,fear:f}=a
   const x=p.x,z=p.z
+  advanceInjury(a.rig,dt)
   f.age+=dt
   f.speak=Math.max(0,f.speak-dt);f.loud*=Math.exp(-dt*2.95)
   f.burst*=Math.exp(-dt*2.87)

@@ -2,6 +2,7 @@
 // Impulses from the 90 Hz character solver are collected per body and applied
 // before the rigid step. A material transition can only be awarded once.
 import * as T from 'three'
+import {fallenContact} from './body_reach.js'
 import {rigidOffice} from './rigid_office.js'
 import {breakage} from './breakage.js'
 import {movable} from './build.js'
@@ -177,8 +178,19 @@ export function interaction(d,camera,hands,team,chief,fx,hitActor,event,noise){
   if(axis.lengthSq()<1e-7)return
   for(let i=-1;i<team.people.length;i++){
    const boss=i===-1
-   if(boss&&(d.stage!=='boss'||d.out||d.hp<=0))continue
    const a=boss?chief:team.people[i]
+   if(a.rig.dying){
+    if(a.root.visible){
+     const u=fallenContact(a.rig,from,axis,chair?.24:o.radius*.77,best,p=>{
+      horizontal.subVectors(p,from)
+      const distance=horizontal.length()
+      return distance<.03||!rigid.cast(from,horizontal.normalize(),distance-.015,false,o)
+     })
+     if(u<best){best=u;actor=a}
+    }
+    continue
+   }
+   if(boss&&(d.stage!=='boss'||d.out||d.hp<=0))continue
    if(!boss&&(!a.root.visible||a.fall||a.hp<=0))continue
    const p=boss?chief.position:a.p
    const height=(1.58-.625*a.fear.sink-.535*a.fear.flat)*a.scale
@@ -211,7 +223,8 @@ export function interaction(d,camera,hands,team,chief,fx,hitActor,event,noise){
   const heavy=o.fast&&force>6
   const damage=heavy?(o.kind==='keyboard'?3:2):1
   hitActor(actor,p.clone(),dir.normalize(),damage,heavy,o.kind)
-  stats.throwHits++;record('throw-hit',o,force)
+  if(!actor.rig.dying||actor.rig.ragdoll.afterHits===0)stats.throwHits++
+  record('throw-hit',o,force)
   const out=o.vel.clone().multiplyScalar(-.17);out.y=1.72
   o.body.setLinvel(out,true)
   if(force>3.7)broke(o,p,o.vel,force,'throw')

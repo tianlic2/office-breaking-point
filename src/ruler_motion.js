@@ -162,12 +162,15 @@ export function track(d,camera,target,dt){
  d.aimX+=(clamp(relative.x/-relative.z,-.29,.29)-d.aimX)*follow
  d.aimY+=(clamp(relative.y/-relative.z,-.25,.2)-d.aimY)*follow
 }
-export function connect(d,camera,rig,point){
- const {edge}=stroke(d)
- if(!rig)return
- const dir=relative.copy(edge)
+export function swingDirection(d,camera){
+ const dir=relative.copy(stroke(d).edge)
  dir.z-=d.heavy?.47:.27
  dir.applyEuler(new T.Euler(clamp(camera.rotation.x,-.52,.52)*.55,camera.rotation.y,0,'YXZ')).normalize()
+ return dir
+}
+export function connect(d,camera,rig,point){
+ if(!rig)return
+ const dir=swingDirection(d,camera)
  dir.applyQuaternion(inv.copy(rig.root.quaternion).invert())
  rig.strike(dir,d.heavy,clamp(d.aimX*2,-.55,.55),d.power,point)
 }

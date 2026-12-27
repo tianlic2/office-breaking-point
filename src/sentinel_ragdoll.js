@@ -339,6 +339,8 @@ export class SentinelRagdoll{
     this.steps=this.sleepTime=this.time=this.carry=0;
     this.asleep=this.landed=this.wall=false;
     this.firstContact=-1;
+    this.age=this.afterHits=this.lastSide=0;
+    this.lastZone=null;this.visibleUntil=4.5;
     paper.vel.copy(this.parts[5].vel).multiplyScalar(.64).addScaledVector(dir,.65);
     paper.spin.set(2+side,3*dir.x,4*dir.z);
     this.touchCount=0;
@@ -474,7 +476,7 @@ export class SentinelRagdoll{
       energy=Math.max(energy,b.vel.lengthSq()+b.spin.lengthSq()*.022);
     }
     this.sleepTime=this.landed&&support>=3&&energy<.028?this.sleepTime+STEP:0;
-    this.asleep=this.sleepTime>.12;
+    this.asleep=this.sleepTime>.12&&!this.discharge;
   }
 
   advance(dt,actor,iterations=6){

@@ -55,6 +55,7 @@ export function stepClock(rig,dt,s){
     rig.stride+=(clamp(speed*seconds,1.52,2.49)-rig.stride)*gait
     rig.stance+=(.222+.048*(1-run)-rig.stance)*gait
   }
+  if(!air&&rig.injury?.limp)rig.stride*=1-.15*rig.injury.limp
   if(!air&&walk)rig.phase=(rig.phase+TAU*travelled/rig.stride)%TAU;
   takeStep(rig,acting)
   rig.baseName=air?'jump':crouched?(walk?'crouchrun':'crouch-calm'):

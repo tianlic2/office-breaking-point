@@ -1,3 +1,4 @@
+import {resetInjury,registerHit,loadPose,spareFoot,recoilTorso,guardLimb} from './injury.js'
 import {braceFoot,protect,protectHand} from './body_language.js'
 import {Performance,prepare,act,carry as capturedTorso,armCapture,orientPalm} from './captured_motion.js'
 import {reactionBody,reactionHand,flightFeet,catchFeet} from './reaction_pose.js'
@@ -105,7 +106,7 @@ export class OfficeRig {
     this.motionForward=1
     this.lastYaw=null
     this.stepped=false
-    resetGait(this)
+    resetGait(this);resetInjury(this)
     this.acting.reset()
     for(const a of this.arms){a.contact=false;a.primed=false;a.bend.set(0,0,0);a.previous??=new T.Quaternion()}
     this.balance.reset();this.impact=null
@@ -114,10 +115,7 @@ export class OfficeRig {
     const {x,y,z}=dir
     const h={x,y,z,heavy,age:0,axe:true,power,gain:power*(heavy?1.2:.88),torque:.46*x-z*lever}
     if(point){
-      const scale=this.root.scale.y
-      // Use the current named joints, including when the view is low.
-      h.head=this.head.getWorldPosition(a).distanceToSquared(point)<(.178*scale)**2
-      h.leg=!h.head&&point.y<this.pelvis.getWorldPosition(a).y-.096*scale
+      registerHit(this,h,point)
       if(h.head)h.torque+=h.x*.135
     }
     this.impact=h
@@ -177,13 +175,14 @@ export class OfficeRig {
       moveSide:lateral,moveForward:forward})
     if(airborne)flightFeet(this,flight)
     if(f)act(this,capture,f,dt,t,speed)
+    loadPose(this,f,airborne)
     const cycle=this.phase+.18,move=this.move,turn=clamp(this.pivot*.052,-.18,.18)
     const clip=capture?.body,acting=capture?.motion||0
     const run=capture?.step||0
     const yaw=.099*Math.cos(cycle-.38)*move*(1-run)-turn*.52+
        (capture?clamp(clip[2],-.196,.196)*acting*(.57+.43*run):0)
     const shift=Math.sin(t*1.38+id)*(1-move)
-    const sideShift=-.026*Math.sin(cycle)*move*(1-run)+.009*shift+.014*this.bank+
+    const sideShift=this.injury.shift-.026*Math.sin(cycle)*move*(1-run)+.009*shift+.014*this.bank+
        (capture?clamp(clip[1]*.94,-.043,.043)*acting:0)
     const z=-.012*this.brake-(f?.sink||0)*.127
     const hit=Math.sin(recoil*Math.PI)
@@ -194,7 +193,7 @@ export class OfficeRig {
     }
     // A rolling pelvis shortens reach on the high hip. Account for the
     // rotated socket in all three axes before limiting the stance height.
-    const sway=capture?acting*clamp(clip[3]*.64,-.088,.088):0
+    const sway=this.injury.roll+(capture?acting*clamp(clip[3]*.64,-.088,.088):0)
     const sn=Math.sin(sway),cs=Math.cos(sway),u=Math.sin(yaw),v=Math.cos(yaw)
     for(const leg of this.legs){
       footstep(this,leg)
@@ -214,7 +213,7 @@ export class OfficeRig {
     const y=hipY+(down-hipY)*low+2.41*lowering*dip
     // A kneeling shin cannot absorb a second downward impulse through
     // the floor. Transfer that part of the load to the trunk and shoulders.
-    const loadY=clamp(sink,0,.2)*(1-.8*low)
+    const loadY=clamp(sink+this.injury.dip,0,.225)*(1-.8*low)
     const compressed=loadY*smoothstep(low,.68,.975)
     this.pelvis.position.set(sideShift+clamp(dx,-.105,.105)*(1-.57*low),
       y-(loadY-compressed),z+clamp(dz,-.11,.11)*(1-.53*low))
@@ -228,6 +227,7 @@ export class OfficeRig {
           leg.pole.z+=clamp(capture.stride[j+2],-.46,.62)*run
         }
       }
+      spareFoot(this,leg)
       leg.target.sub(this.pelvis.position).applyQuaternion(tmp.copy(this.pelvis.quaternion).invert())
       if(!f)leg.pole.set(leg.side*.18+turn,0,1)
       solve(leg.hip,leg.knee,leg.target,leg.pole)
@@ -250,6 +250,7 @@ export class OfficeRig {
         this.head.rotation.x+=compressed*.55
       }
     }
+    if(!airborne)recoilTorso(this)
     for(const arm of this.arms){
       const right=arm.side<0
       const swing=.171*move*Math.cos(cycle)*arm.side
@@ -274,6 +275,7 @@ export class OfficeRig {
         }
         if(response)reactionHand(arm,f,response)
       }
+      if(!airborne)guardLimb(this,arm)
       wrist(arm,arm.target,arm.rotation,this,f,dt)
     }
   }

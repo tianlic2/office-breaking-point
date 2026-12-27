@@ -207,7 +207,8 @@ export function colleague(scene,atlas,id,style=null){
  function down(dt,t){
   if(!root.visible||!rig.dying)return
   elapsed+=dt
-  if(elapsed>4.5){root.visible=false;return}
+  rig.ragdoll.age=elapsed
+  if(elapsed>rig.ragdoll.visibleUntil){root.visible=false;return}
   rig.ragdoll.advance(dt,actor)
   if(elapsed<.55){
    animate(dt,t,0,0,0,-1,0,elapsed+.1)

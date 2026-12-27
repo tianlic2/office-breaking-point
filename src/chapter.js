@@ -1,6 +1,7 @@
 import {specialContacts} from './special_contacts.js'
 import {signatureFX} from './signature_fx.js'
 import {officePanic} from './panic.js'
+import {followUp} from './follow_up.js'
 import {bodyReach,clearReach} from './body_reach.js'
 import {timecard} from './rush.js'
 import {interaction} from './interaction.js'
@@ -24,7 +25,7 @@ const defaults=()=>({
  free:false,timed:false,running:false,left:60,stamps:0,carry:'',pickup:0,throwPhase:0,drop:0,
  chain:0,record:0,bill:0,remaining:0,tag:'',stage:'ready',age:0,seconds:0,count:0,rage:0,armed:false,draw:0,level:1,xp:0,
  swing:0,duration:0,contact:false,weapon:1,practice:kit.map(()=>0),power:1,damage:1,next:0,swap:0,aimX:0,aimY:0,kick:0,finish:false,heavy:false,out:0,recoil:0,side:1,nod:0,hp:3,index:0,canHit:false,
- hits:0,misses:0,colleagues:0,visits:0,target:'',speaker:'',range:0,caption:'',objective:'',progress:0
+ followUps:0,hits:0,misses:0,colleagues:0,visits:0,target:'',speaker:'',range:0,caption:'',objective:'',progress:0
 })
 export function chapter(scene,camera,controls,hands,chief,canvas,team){
  const d=defaults(),fx=effects(camera,team,chief),files=paperwork(scene)
@@ -256,6 +257,7 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
  const inverse=new T.Quaternion()
  function sweep(){
   swingTargets.length=0
+  if(selected?.rig.dying)return
   if(d.weapon>=REEL){special.collect(swingTargets,primary(),target);return}
   if(d.weapon!==4||!d.armed||d.carry)return
   const spread=d.heavy?.83:.58
@@ -296,6 +298,12 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
   return a.hp?20:60
  }
  function thrown(a,p,dir,damage,heavy,kind){
+  if(a.rig.dying){
+   const zone=followUp(a,p,{heavy,power:heavy?.89:.56,weapon:0},camera,fx,dir)
+   d.followUps++
+   fx.play('anatomy',{zone,heavy,grounded:true},false,p)
+   return
+  }
   let grant
   if(a===chief){
    if(d.out||d.stage!=='boss')return
@@ -344,6 +352,15 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
     best=score;selected=a===chief?null:a;target.copy(candidate);d.canHit=true;d.target=a.name
    }
   }
+  // A downed actor requires a deliberate aim. Keep mission files and
+  // centred standing targets in front of the more permissive floor assist.
+  if(!d.canHit||selected&&best>.62)for(const a of panic.people){
+   if(!a.rig.dying||!a.root.visible)continue
+   const score=bodyReach(a,camera,reachFor(d),candidate)
+   if(score+.085<best){
+    best=score+.085;selected=a;target.copy(candidate);d.canHit=true;d.target=a.name
+   }
+  }
   const h=office.look()
   if(h&&!h.obj.fixed&&d.canHit){
    // Looking down at a nearby prop must be possible with a colleague
@@ -366,7 +383,7 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
   const exit=d.stage==='exit'
   d.objective=exit?'乘电梯下班':boss?'击退周总监':'击碎加急文件　'+d.index+' / 3'
   d.caption=d.canHit?'左键  轻击　　　 右键  重击':exit?'走近电梯，面向电梯门':d.free?'':'靠近并对准目标'
-  if(selected)d.objective=(selected.role?selected.role+' · ':'')+selected.name+'　/　自由近战'
+  if(selected)d.objective=(selected.role?selected.role+' · ':'')+selected.name+(selected.rig.dying?'　/　倒地追击':'　/　自由近战')
   else if(exit)d.caption='同事持续到场　 /　 可自由行动或乘电梯下班'
   const h=office.target
   if(d.free&&!d.canHit&&boss)d.objective='自由解压　 /　 破坏 '+office.stats.broken
@@ -381,7 +398,7 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
   if(d.hunt){
    if(boss){
     d.objective=!d.alerted?'办公室躲猫猫':d.leftPeople?'找到藏起来的同事':'全员已找到'
-    if(d.canHit)d.objective=d.target+'　 /　 躲猫猫'
+    if(d.canHit)d.objective=d.target+(selected?.rig.dying?'　 /　 倒地追击':'　 /　 躲猫猫')
     if(!d.carry&&!d.canHit&&!h?.name){
      d.caption=!d.alerted?'靠近同事，左键轻击或右键重击':''
      if(d.alerted&&d.huntTime<6)d.caption='留意脚步和耳语　 /　 按住 C 蹲下查看桌底'
@@ -450,7 +467,12 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
     d.swing=at;d.contact=true;d.kick=1
     let grant=0,mastered=false,finish=false,file=false
     const side=stroke(d).edge.x<0?-1:1
-    if(d.canHit){
+    const grounded=direct?.rig.dying
+    let zone
+    if(grounded){
+     zone=followUp(direct,target,d,camera,fx)
+     d.followUps++
+    }else if(d.canHit){
      const victim=selected||d
      file=!selected&&!boss
      connect(d,camera,selected?selected.rig:boss?chief.rig:null,target)
@@ -494,8 +516,11 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
      grant+=value;finish=finish||value===60
     }
     if(total>1){office.stats.sweeps++;award(d.weapon===GRID?'arc':d.weapon===CANOPY?'gust':'sweep')}
-    if(total&&!file&&d.practice[d.weapon]<practiceGoal)mastered=++d.practice[d.weapon]===practiceGoal
-    if(total)fx.play(finish?'finish':'hit',d,file,impactPoint)
+    if(total&&!file&&!grounded&&d.practice[d.weapon]<practiceGoal)mastered=++d.practice[d.weapon]===practiceGoal
+    if(total){
+     fx.play(finish?'finish':'hit',d,file,impactPoint)
+     if(!file)fx.play('anatomy',{zone:zone||(direct||swingTargets[0]?.a)?.rig.impact?.zone,heavy:d.heavy,grounded},false,impactPoint)
+    }
     d.finish=finish
     freeze=w.stop[mode]*(total?1:.72)+(finish?.019:0)
     const mark=$('aim')
@@ -644,7 +669,7 @@ export function chapter(scene,camera,controls,hands,chief,canvas,team){
   const found=totalPeople-d.leftPeople
   put('label',hunt&&!d.canHit?(d.alerted?'搜索进度':'尚未惊动') : combat?(d.canHit?'目标体力':d.free?'解压值 '+d.bill.toLocaleString():'自由近战'):'怒气')
   put('value',hunt?'剩余 '+d.leftPeople+' / '+totalPeople:combat?('击退 '+(d.colleagues+Number(d.out>0))+' 人'):Math.round(d.progress)+'%')
-  $('gauge').style.transform='scaleX('+(combat?(!d.canHit?(hunt?found/totalPeople:1):selected?selected.hp/3:Math.max(0,d.hp)/(d.stage==='boss'?3:2)):d.progress/100)+')'
+  $('gauge').style.transform='scaleX('+(combat?(!d.canHit?(hunt?found/totalPeople:1):selected?(selected.rig.dying?0:selected.hp/3):Math.max(0,d.hp)/(d.stage==='boss'?3:2)):d.progress/100)+')'
   $('burn').style.opacity=d.armed ? .22+shake*.67:d.stage==='talk'?d.progress/200:0
   if(d.stage==='end'&&!d.timed){
    const ending=$('ending')

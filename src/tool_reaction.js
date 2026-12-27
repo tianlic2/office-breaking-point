@@ -9,6 +9,10 @@ const gravity=9.81
 const single=[0,.129,.286],burst=[0,.113,.255,.36,.526],jump=[0,.141,.326,.469]
 export const envelope=(t,a,b,c,d)=>s(t,a,b)*(1-s(t,c,d))
 
+export function electricPulse(heavy,link,salt,delay){
+ const times=link?jump:heavy?burst:single,tempo=.956+.009*salt
+ return {times,tempo,delay,level:link?1-.103*link:heavy?1:.86,end:delay+times.at(-1)*tempo+.121}
+}
 export function beginReaction(a,source,eye,link=0,heading=0){
  const f=a.fear,old=f.reaction?.flight
  // A second strike can replace the upper-body motion in flight. It must
@@ -42,10 +46,7 @@ export function beginReaction(a,source,eye,link=0,heading=0){
  }else if(id===GRID){
   const salt=(a.id*7+link*5)%11
   q.brace=.101;q.delay=link*.024
-  q.times=link?jump:heavy?burst:single
-  q.tempo=.956+.009*salt
-  q.level=link?1-.103*link:heavy?1:.86
-  q.end=q.delay+q.times.at(-1)*q.tempo+.121
+  Object.assign(q,electricPulse(heavy,link,salt,q.delay))
   f.shock=q.end+.344
   // Electrical locking holds the feet, with a delayed stumbling step
   // as the knees release. Links have no force from the physical racket.
